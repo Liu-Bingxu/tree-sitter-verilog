@@ -38,3 +38,6 @@ dist/
 *.tar.gz
 *.tgz
 *.zip
+
+# 忽略生成的源文件（不推荐）
+src/
