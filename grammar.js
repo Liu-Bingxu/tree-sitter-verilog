@@ -451,16 +451,16 @@ module.exports = grammar({
 
     /* 22-3 usage */
 
-    text_macro_usage: $ => seq(
+    text_macro_usage: $ => prec.left(seq(
       '`',
       $.text_macro_identifier,
       optseq('(', $.list_of_actual_arguments, ')'),
-    ),
+    )),
 
-    simple_text_macro_usage: $ => seq(
-      '`',
-      $.text_macro_identifier,
-    ),
+    // simple_text_macro_usage: $ => seq(
+    //   '`',
+    //   $.text_macro_identifier,
+    // ),
 
     /* 22-4 22-5 */
 
@@ -4571,7 +4571,7 @@ module.exports = grammar({
       $.time_literal,
       $.unbased_unsized_literal,
       $.string_literal,
-      $.simple_text_macro_usage,
+      $.text_macro_usage,
     ),
 
     time_literal: $ => choice(
@@ -4609,7 +4609,7 @@ module.exports = grammar({
       )),
       prec.left(PREC.PARENT, seq( // 01x
         //
-        $.bit_select1,
+        repeat1($.bit_select1),
         optseq('[', $._part_select_range, ']'),
       )),
       prec.left(PREC.PARENT, seq( // 001
